@@ -2,13 +2,19 @@ class MoviesController < ApplicationController
   before_action :set_movie, only: %i[ show edit update destroy ]
 
   # GET /movies or /movies.json
-  def index
-    @all_ratings = Movie.all_ratings
+def index
+  @all_ratings = Movie.all_ratings
+  if params[:home].present?
     @ratings_to_show = params[:ratings].present? ? params[:ratings].keys : @all_ratings
-    @sort_by = params[:sort_by] if %w[title release_date].include?(params[:sort_by])
-    @sort_by ||= 'title'
-    @movies = Movie.with_ratings(@ratings_to_show).order(@sort_by)
+    @sort_by = %w[title release_date].include?(params[:sort_by]) ? params[:sort_by] : 'title'
+    session[:ratings_to_show] = @ratings_to_show
+    session[:sort_by] = @sort_by
+  else
+    @ratings_to_show = session[:ratings_to_show] || @all_ratings
+    @sort_by = session[:sort_by] || 'title'
   end
+  @movies = Movie.with_ratings(@ratings_to_show).order(@sort_by)
+end
 
   # GET /movies/1 or /movies/1.json
   def show

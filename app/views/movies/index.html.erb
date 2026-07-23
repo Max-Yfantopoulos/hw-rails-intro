@@ -4,6 +4,7 @@
 <h1>Movies</h1>
 
 <%= form_tag movies_path, method: :get, id: 'ratings_form', local: true do %>
+  <%= hidden_field_tag :home, '1' %>
   Include:
   <% @all_ratings.each do |rating| %>
     <div class="form-check form-check-inline">
@@ -27,8 +28,8 @@
 
 <div id="movies">
   <p>
-    <%= link_to "Title", movies_path(sort_by: 'title', ratings: @ratings_to_show.index_with('1')) %> |
-    <%= link_to "Release Date", movies_path(sort_by: 'release_date', ratings: @ratings_to_show.index_with('1')) %>
+    <%= link_to "Title", movies_path(sort_by: 'title', ratings: @ratings_to_show.index_with('1'), home: 1) %> |
+    <%= link_to "Release Date", movies_path(sort_by: 'release_date', ratings: @ratings_to_show.index_with('1'), home: 1) %>
   </p>
 
   <% @movies.each do |movie| %>
